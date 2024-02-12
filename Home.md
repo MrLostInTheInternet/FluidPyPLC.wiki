@@ -1,11 +1,13 @@
 # What is FluidPyPLC and how does it work ? 🔍 
 
-FluidPyPLC is a Python package that will help with solving and testing: pneumatic or hydraulic circuits, plc' sequences.
-The logic behind this project is a method that I used to solve FluidSim circuits' sequences like for example "A+/B+/B-/A-", that technically it creates 2 blocks:
+FluidPyPLC is a Python package designed to assist in solving and testing pneumatic or hydraulic circuits and PLC sequences. The core idea behind this project is a method used to solve FluidSim circuits' sequences, such as "A+/B+/B-/A-", which technically creates 2 blocks:
+
+![phases_diagram](https://github.com/MrLostInTheInternet/FluidPyPLC/assets/74376532/40bf9f90-cff7-43c4-a130-883ff96db38b)
+
 - **1.** The limit switch a1 will block the actuator B, because B does a positive and a negative stroke while a1 is active;
 - **2.** The limit switch b0 will block the actuator A, because A does a positive and a negative stroke while b0 is active;
 
-Having this in mind, there are a few methods to solve this problem:
+There are several methods to solve this problem:
 - **1.** Cascade;
 - **2.** Relay memories;
 - **3.** PLC;
@@ -13,14 +15,14 @@ Having this in mind, there are a few methods to solve this problem:
 See more about these methods in the Methods' wiki page.
 
 ## What did I use❓ 
-I used a mix of the Relay memories method and the PLC method. Let me explain better in the following section.
+I utilized a combination of the Relay memories method and the PLC method. Let me explain further in the following section.
 
 ## Method implementation:
-The logic I wanted to use is the Relay memories one, because it is a precise method for processing sequences, and it can be wrote as a rule for all of them. So having a rule for the sequences submitted is the perfect solution to solve them all.
+The logic I employed is based on the Relay memories method because it offers precision in processing sequences and can be applied as a rule for all sequences. Having a rule for the submitted sequences is the optimal solution to solve them all.
 
-With a rule, I can write a program instead of having so many relays around (not flexible), and PLC can read and execute the program.
+With a rule in place, I can write a program instead of using many relays (which are not flexible), and the PLC can read and execute the program.
 
-PLC offers a flexible and efficient way of commanding the circuit's actuators and valves. This is the solution I came up with for solving blocking signals in pneumatic or hydraulic systems.
+PLC offers a flexible and efficient means of commanding the circuit's actuators and valves. This is the solution I developed for solving blocking signals in pneumatic or hydraulic systems.
 
 # Solution 🏆 
 
@@ -208,13 +210,11 @@ class Data:
 ```
 
 ### PLC generator and LD converter 🥇 
-The Plc class generates the ST code to handle the sequence, it is based on using as many as needed Logic Gates (AND, OR, NAND, NOR,...) and IF ELSE statements.
+The Plc class generates the ST code to handle the sequence, based on using as many Logic Gates (AND, OR, NAND, NOR,...) and IF ELSE statements as needed.
 
-It generates also the connections of the Inputs and Outputs modules for PLC and the circuit's contacts and solenoids.
-The ST code logic follows the Relay memories method, so it uses virtual relays K0, K1,... to executes part of the sequence.
-This can be seen as using functions in ST code, but it is more light-weight than that.
+It also generates the connections of the Inputs and Outputs modules for PLC and the circuit's contacts and solenoids. The ST code logic follows the Relay memories method, using virtual relays K0, K1,... to execute part of the sequence. This can be seen as using functions in ST code, but it is lighter than that.
 
-The LD class instead, it converts the generated ST code in Ladder Logic xml, with a custom uuid4 identity so it can be read and wrote by CODESYS once imported. This is possible due to the fact that using IF ELSE statements can allow an easy conversion to Ladder Logic.
+The LD class, on the other hand, converts the generated ST code into Ladder Logic xml, with a custom uuid4 identity so it can be read and written by CODESYS once imported. This is possible due to the fact that using IF ELSE statements can allow an easy conversion to Ladder Logic.
 
 ## Installation
 
